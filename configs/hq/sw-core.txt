@@ -1,17 +1,18 @@
-SW-CORE#show running-config
+SW-CORE#show running-config 
 Building configuration...
 
-Current configuration : 2734 bytes
+Current configuration : 3015 bytes
 !
 version 12.2(37)SE1
 no service timestamps log datetime msec
 no service timestamps debug datetime msec
-no service password-encryption
+service password-encryption
 !
 hostname SW-CORE
 !
 !
 no profinet
+enable secret 5 $1$mERr$jlas7WMVQJupOX8QFeIKI/
 !
 !
 ip dhcp excluded-address 10.10.10.1 10.10.10.10
@@ -38,6 +39,7 @@ ip routing
 !
 !
 !
+username admin secret 5 $1$mERr$u.Kti1GNnN8xlhFbMgSnr.
 !
 !
 !
@@ -47,6 +49,9 @@ ip routing
 !
 !
 !
+!
+ip ssh version 1
+ip domain-name teranga.lab
 !
 !
 spanning-tree mode pvst
@@ -161,17 +166,23 @@ ip flow-export version 9
 !
 !
 !
+banner motd ^CAcces reserve^C
 !
 !
 !
 !
 !
 line con 0
+ exec-timeout 5 0
+ password 7 080C435A2D1C3516011809
+ logging synchronous
+ login
 !
 line aux 0
 !
 line vty 0 4
- login
+ login local
+ transport input ssh
 !
 !
 !

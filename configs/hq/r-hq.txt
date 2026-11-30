@@ -1,16 +1,18 @@
-R-HQ#show running-config
+R-HQ#show running-config 
 Building configuration...
 
-Current configuration : 1013 bytes
+Current configuration : 1297 bytes
 !
 version 15.1
 no service timestamps log datetime msec
 no service timestamps debug datetime msec
-no service password-encryption
+service password-encryption
 !
 hostname R-HQ
 !
 !
+!
+enable secret 5 $1$mERr$jlas7WMVQJupOX8QFeIKI/
 !
 !
 !
@@ -21,6 +23,8 @@ ip cef
 no ipv6 cef
 !
 !
+!
+username admin secret 5 $1$mERr$u.Kti1GNnN8xlhFbMgSnr.
 !
 !
 license udi pid CISCO2911/K9 sn FTX1524R6H0-
@@ -35,7 +39,9 @@ license udi pid CISCO2911/K9 sn FTX1524R6H0-
 !
 !
 !
+ip ssh version 1
 no ip domain-lookup
+ip domain-name teranga.lab
 !
 !
 spanning-tree mode pvst
@@ -80,16 +86,22 @@ ip flow-export version 9
 !
 !
 !
+banner motd ^CAccess reserve^C
 !
 !
 !
 !
 line con 0
+ exec-timeout 5 0
+ password 7 080C435A2D1C3516011809
+ logging synchronous
+ login
 !
 line aux 0
 !
 line vty 0 4
- login
+ login local
+ transport input ssh
 !
 !
 !

@@ -1,17 +1,23 @@
-Switch#show running-config
+SW-STLOUIS#show running-config 
 Building configuration...
 
-Current configuration : 1306 bytes
+Current configuration : 1594 bytes
 !
 version 15.0
 no service timestamps log datetime msec
 no service timestamps debug datetime msec
-no service password-encryption
+service password-encryption
 !
-hostname Switch
+hostname SW-STLOUIS
+!
+enable secret 5 $1$mERr$jlas7WMVQJupOX8QFeIKI/
 !
 !
 !
+ip ssh version 1
+ip domain-name teranga.lab
+!
+username admin secret 5 $1$mERr$u.Kti1GNnN8xlhFbMgSnr.
 !
 !
 !
@@ -84,13 +90,19 @@ interface Vlan99
 !
 ip default-gateway 10.30.99.1
 !
+banner motd ^CAccess reserve^C
 !
 !
 !
 line con 0
+ password 7 080C435A2D1C3516011809
+ logging synchronous
+ login
+ exec-timeout 5 0
 !
 line vty 0 4
- login
+ login local
+ transport input ssh
 line vty 5 15
  login
 !
