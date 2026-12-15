@@ -1,7 +1,7 @@
 R-HQ#show running-config
 Building configuration...
 
-Current configuration : 1416 bytes
+Current configuration : 1877 bytes
 !
 version 15.1
 no service timestamps log datetime msec
@@ -28,11 +28,25 @@ username admin secret 5 $1$mERr$u.Kti1GNnN8xlhFbMgSnr.
 !
 !
 license udi pid CISCO2911/K9 sn FTX1524R6H0-
+license boot module c2900 technology-package securityk9
 !
 !
 !
+crypto isakmp policy 10
+ encr aes 256
+ authentication pre-share
+ group 2
+!
+crypto isakmp key MotDeLabo address 172.16.0.2
 !
 !
+!
+crypto ipsec transform-set TS-VPN esp-aes 256 esp-sha-hmac
+!
+crypto map VPN-MAP 10 ipsec-isakmp 
+ set peer 172.16.0.2
+ set transform-set TS-VPN 
+ match address VPN-TRAFIC
 !
 !
 !
@@ -62,6 +76,7 @@ interface GigabitEthernet0/1
  ip address 172.16.0.1 255.255.255.252
  duplex auto
  speed auto
+ crypto map VPN-MAP
 !
 interface GigabitEthernet0/2
  description LIEN VERS R-STLOUIS
@@ -88,6 +103,8 @@ ip flow-export version 9
 ip access-list standard SSH-ADMIN
  permit 10.10.10.0 0.0.0.255
  permit 10.10.99.0 0.0.0.255
+ip access-list extended VPN-TRAFIC
+ permit ip 10.10.0.0 0.0.255.255 10.20.0.0 0.0.255.255
 !
 banner motd ^CAccess reserve^C
 !
